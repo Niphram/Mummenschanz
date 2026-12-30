@@ -1213,6 +1213,11 @@ Character {
       "remaining": 3,
     },
   ],
+  "updatedAt": DateWrapper {
+    "options": {
+      "optional": false,
+    },
+  },
   "version": 4,
   "will": Save {
     "ability": "wis",
@@ -2259,6 +2264,11 @@ Character {
   },
   "system": "pathfinder",
   "traits": [],
+  "updatedAt": DateWrapper {
+    "options": {
+      "optional": false,
+    },
+  },
   "version": 4,
   "will": Save {
     "ability": "wis",

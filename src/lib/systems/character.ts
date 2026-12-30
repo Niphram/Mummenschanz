@@ -1,6 +1,6 @@
 import { nanoid } from 'nanoid';
 
-import { ClassSerializer, number, string } from '#lib/serde/index.js';
+import { ClassSerializer, date, number, string } from '#lib/serde/index.js';
 
 import type { SYSTEMS_MAP } from '.';
 import { SyncData } from './sync';
@@ -13,6 +13,8 @@ export abstract class BaseCharacter extends ClassSerializer {
 	readonly system;
 
 	readonly version;
+
+	readonly updatedAt = date(new Date());
 
 	sync = new SyncData();
 

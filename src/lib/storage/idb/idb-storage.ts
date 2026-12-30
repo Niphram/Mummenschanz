@@ -65,7 +65,7 @@ export class IDBStorage {
 						name: char.name.value,
 						description: char.description,
 						system: char.system.value,
-						updated_at: new Date(),
+						updated_at: char.updatedAt.value,
 						gdriveSync,
 					}),
 				]),
