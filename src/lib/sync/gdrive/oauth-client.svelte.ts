@@ -16,8 +16,6 @@ import { generateChallenge, generateVerifier } from './utils';
 
 const PKCE_STORAGE_KEY = 'google_auth_pkce_verifier';
 
-const REDIRECT_URI = `${window.location.origin}${resolve('/(default-layout)/auth/google')}`;
-
 type OAuthClientState =
 	| 'NOT_AUTHENTICATED'
 	| 'RATE_LIMITED'
@@ -49,9 +47,9 @@ export class OAuthClient {
 
 		const params = new URLSearchParams({
 			client_id: GOOGLE_OAUTH_CLIENT_ID!,
-			redirect_uri: REDIRECT_URI,
+			redirect_uri: `${window.location.origin}${resolve('/(default-layout)/auth/google')}`,
 			response_type: 'code',
-			scope: 'https://www.googleapis.com/auth/drive.file',
+			scope: 'https://www.googleapis.com/auth/drive.appdata',
 			code_challenge: challenge,
 			code_challenge_method: 'S256',
 			access_type: 'offline',
@@ -97,7 +95,7 @@ export class OAuthClient {
 					client_id: GOOGLE_OAUTH_CLIENT_ID!,
 					client_secret: GOOGLE_OAUTH_CLIENT_SECRET!,
 					code,
-					redirect_uri: REDIRECT_URI,
+					redirect_uri: `${window.location.origin}${resolve('/(default-layout)/auth/google')}`,
 					grant_type: 'authorization_code',
 					code_verifier: verifier,
 				}),
@@ -166,7 +164,7 @@ export class OAuthClient {
 					client_secret: GOOGLE_OAUTH_CLIENT_SECRET!,
 					refresh_token: refreshToken,
 					grant_type: 'refresh_token',
-					scope: 'https://www.googleapis.com/auth/drive.file',
+					scope: 'https://www.googleapis.com/auth/drive.appdata',
 				}),
 			});
 

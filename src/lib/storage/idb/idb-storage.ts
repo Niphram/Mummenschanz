@@ -4,11 +4,12 @@ import { nanoid } from 'nanoid';
 import { SERIALIZE_SYMBOL } from '#lib/serde/interfaces.js';
 import type { BaseCharacter } from '#lib/systems/character.js';
 import { isValidSystem, SYSTEMS_MAP } from '#lib/systems/index.js';
+import { SyncData } from '#lib/systems/sync.ts';
 import { lazy } from '#lib/utils/lazy.js';
 
 import { VERSIONS, type Schema } from './versions';
 
-const initIDB = lazy(() => {
+export const initIDB = lazy(() => {
 	const db = new Dexie('pfadfinder') as Dexie & Schema;
 
 	VERSIONS.forEach((v, i) => v(db.version(i + 1)));
@@ -37,6 +38,22 @@ export class IDBStorage {
 		// eslint-disable-next-line @typescript-eslint/no-explicit-any
 		const serialized: any = char[SERIALIZE_SYMBOL]();
 
+		let gdriveSync:
+			| {
+					id: string;
+					revision: string;
+					dirty: boolean;
+			  }
+			| undefined;
+
+		if (char.sync.gdriveId.value && char.sync.gdriveRevision.value) {
+			gdriveSync = {
+				id: char.sync.gdriveId.value,
+				revision: char.sync.gdriveRevision.value,
+				dirty: char.sync.gdriveDirty.value,
+			};
+		}
+
 		await this.db.transaction(
 			'rw!',
 			[this.db.characters, this.db.characterMetadata],
@@ -49,6 +66,7 @@ export class IDBStorage {
 						description: char.description,
 						system: char.system.value,
 						updated_at: new Date(),
+						gdriveSync,
 					}),
 				]),
 		);
@@ -93,6 +111,7 @@ export class IDBStorage {
 
 		char.id.value = nanoid();
 		char.name.value = `${char.name.value} (Copy)`;
+		char.sync = new SyncData();
 
 		await this.saveCharacter(char);
 	}

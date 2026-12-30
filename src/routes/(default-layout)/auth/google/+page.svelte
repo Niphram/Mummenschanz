@@ -1,4 +1,5 @@
 <script lang="ts">
+	import { browser } from '$app/env';
 	import { goto } from '$app/navigation';
 	import { resolve } from '$app/paths';
 	import { page } from '$app/state';
@@ -8,18 +9,13 @@
 	import Container from '#lib/atoms/container.svelte';
 
 	const gdrive = useGDrive();
-	if (!gdrive.enabled) {
+	if (browser && !gdrive.enabled) {
 		goto(resolve('/(default-layout)'), { replace: true });
 	}
 
 	const searchParams = $derived(page.url.searchParams);
 	const code = $derived(searchParams.get('code'));
 	const error = $derived(searchParams.get('error'));
-
-	let message = $state({
-		title: 'Logging in...',
-		content: "Communicating with google's servers.",
-	});
 </script>
 
 <Container>

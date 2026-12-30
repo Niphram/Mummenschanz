@@ -1,7 +1,7 @@
 import sharp from 'sharp';
 
 export const ICON_PURPOSES = ['any', 'maskable'] as const;
-export const ICON_SIZES = [32, 64, 128, 256, 512] as const;
+export const ICON_SIZES = [32, 64, 120, 128, 256, 512] as const;
 
 export const ICON_PUPOSES_SIZES = ICON_PURPOSES.flatMap((purpose) =>
 	ICON_SIZES.map((size) => ({ purpose, size })),

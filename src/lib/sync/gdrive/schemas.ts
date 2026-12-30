@@ -9,7 +9,7 @@ export const AuthorizationCodeResponse = v.object({
 	scope: v.pipe(
 		v.string(),
 		v.transform((input) => input.split(' ')),
-		v.includes('https://www.googleapis.com/auth/drive.file'),
+		v.includes('https://www.googleapis.com/auth/drive.appdata'),
 	),
 
 	token_type: v.literal('Bearer'),
@@ -28,4 +28,21 @@ export const TokenEndpointErrorResponse = v.object({
 		'invalid_scope',
 	]),
 	error_description: v.pipe(v.string(), v.nonEmpty()),
+});
+
+export const FileSchema = v.looseObject({
+	kind: v.literal('drive#file'),
+
+	id: v.pipe(v.string(), v.nonEmpty()),
+	name: v.pipe(v.string(), v.nonEmpty()),
+	mimeType: v.pipe(v.string(), v.nonEmpty()),
+	headRevisionId: v.pipe(v.string(), v.nonEmpty()),
+	modifiedTime: v.pipe(v.string(), v.isoTimestamp(), v.toDate()),
+});
+
+export const FileListSchema = v.looseObject({
+	kind: v.literal('drive#fileList'),
+
+	files: v.array(FileSchema),
+	incompleteSearch: v.boolean(),
 });

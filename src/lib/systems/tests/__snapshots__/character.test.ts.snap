@@ -1197,6 +1197,11 @@ Character {
     "total": 11,
     "totalNoTemp": 11,
   },
+  "sync": SyncData {
+    "gdriveDirty": true,
+    "gdriveId": undefined,
+    "gdriveRevision": undefined,
+  },
   "system": "pathfinder",
   "traits": [
     Trait {
@@ -2246,6 +2251,11 @@ Character {
     "temp": 0,
     "total": 10,
     "totalNoTemp": 10,
+  },
+  "sync": SyncData {
+    "gdriveDirty": true,
+    "gdriveId": undefined,
+    "gdriveRevision": undefined,
   },
   "system": "pathfinder",
   "traits": [],

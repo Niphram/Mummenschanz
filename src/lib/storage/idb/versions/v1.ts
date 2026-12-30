@@ -23,6 +23,11 @@ export type SchemaV1 = {
 			description: string;
 			system: string;
 			updated_at: Date;
+			gdriveSync?: {
+				id: string;
+				revision: string;
+				dirty: boolean;
+			};
 		},
 		'id'
 	>;

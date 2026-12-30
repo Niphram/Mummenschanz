@@ -8,6 +8,7 @@
 	import { SERIALIZE_SYMBOL } from '#lib/serde/interfaces.js';
 	import { IDBStorage } from '#lib/storage/index.ts';
 	import { SYSTEMS_MAP } from '#lib/systems/index.js';
+	import { SyncData } from '#lib/systems/sync.ts';
 	import { preventDefault } from '#lib/utils/event-modifiers.js';
 
 	import { useDialog } from '#lib/components/dialog-provider.svelte';
@@ -84,6 +85,7 @@
 					].upgradeCharacterAndDeserialize(parsed);
 
 				newChar.id.value = nanoid();
+				newChar.sync = new SyncData();
 
 				await db.saveCharacter(newChar);
 				files = undefined;

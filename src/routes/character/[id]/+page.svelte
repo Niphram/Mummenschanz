@@ -16,6 +16,7 @@
 
 	const mutationCallback = (char: BaseCharacter) => {
 		state.dirty = true;
+		char.sync.gdriveDirty.value = true;
 		throttledSave(char);
 	};
 
