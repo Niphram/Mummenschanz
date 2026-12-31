@@ -158,6 +158,7 @@ export class GDriveApi {
 		const metadata: Record<string, unknown> = {
 			name: `${char.name.value}.json`,
 			mimeType: 'application/json',
+			modifiedTime: char.updatedAt.value.toISOString(), // Use character updatedAt to overwrite modifedTime
 		};
 
 		let url: string;
