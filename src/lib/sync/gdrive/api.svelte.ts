@@ -182,6 +182,7 @@ export class GDriveApi {
 			// Create
 			url = `https://www.googleapis.com/upload/drive/v3/files?${searchParams}`;
 			method = 'POST';
+			metadata.parents = ['appDataFolder'];
 		}
 
 		const response = await this.fetch(url, {
