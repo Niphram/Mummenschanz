@@ -6,6 +6,8 @@ import type { Settings } from '#lib/state/settings.svelte.ts';
 import { GDriveApi } from './api.svelte';
 
 export * from './api.svelte';
+export * from './schemas';
+
 export { useGDrive };
 
 const [useGDrive, setGDrive] = createContext<GDriveApi>();

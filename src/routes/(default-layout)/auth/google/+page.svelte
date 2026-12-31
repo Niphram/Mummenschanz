@@ -15,6 +15,7 @@
 
 	const searchParams = $derived(page.url.searchParams);
 	const code = $derived(searchParams.get('code'));
+	const state = $derived(searchParams.get('state') ?? '');
 	const error = $derived(searchParams.get('error'));
 </script>
 
@@ -27,7 +28,7 @@
 			<h1>An error occured!</h1>
 			<p>The authorization server did not provide an authorization token.</p>
 		{:else}
-			{#await gdrive.exchangeCode(code).then(async (result) => {
+			{#await gdrive.exchangeCode(code, state).then(async (result) => {
 				if (result.ok) {
 					await goto(resolve('/(default-layout)'), { replace: true });
 				}

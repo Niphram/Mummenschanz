@@ -38,7 +38,10 @@ export const FileSchema = v.looseObject({
 	mimeType: v.pipe(v.string(), v.nonEmpty()),
 	headRevisionId: v.pipe(v.string(), v.nonEmpty()),
 	modifiedTime: v.pipe(v.string(), v.isoTimestamp(), v.toDate()),
+	trashed: v.pipe(v.boolean()),
 });
+
+export type FileType = v.InferOutput<typeof FileSchema>;
 
 export const FileListSchema = v.looseObject({
 	kind: v.literal('drive#fileList'),
@@ -46,3 +49,5 @@ export const FileListSchema = v.looseObject({
 	files: v.array(FileSchema),
 	incompleteSearch: v.boolean(),
 });
+
+export type FileListType = v.InferOutput<typeof FileListSchema>;

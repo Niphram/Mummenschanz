@@ -6,6 +6,7 @@ import type { SYSTEMS_MAP } from '.';
 import { SyncData } from './sync';
 
 export abstract class BaseCharacter extends ClassSerializer {
+	// ID is always local to the specific device
 	readonly id = string(nanoid());
 
 	readonly name = string('Unnamed Character', { minLength: 1, maxLength: 100 });

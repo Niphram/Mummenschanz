@@ -1,12 +1,11 @@
 <script lang="ts">
 	type Props = {
-		charId: string;
-		oncopy?: (charId: string) => void;
-		onexport?: (charId: string) => void;
-		ondelete?: (charId: string) => void;
+		oncopy?: () => void;
+		onexport?: () => void;
+		ondelete?: () => void;
 	};
 
-	const { charId, oncopy, onexport, ondelete }: Props = $props();
+	const { oncopy, onexport, ondelete }: Props = $props();
 </script>
 
 <div class="modal-box">
@@ -14,15 +13,15 @@
 		<div class="flex flex-col gap-4">
 			<h3 class="text-lg font-bold text-primary-content">Character options</h3>
 
-			<button class="btn btn-secondary" onclick={() => oncopy?.(charId)}>
+			<button class="btn btn-secondary" onclick={() => oncopy?.()}>
 				Copy
 			</button>
-			<button class="btn btn-secondary" onclick={() => onexport?.(charId)}>
+			<button class="btn btn-secondary" onclick={() => onexport?.()}>
 				Export
 			</button>
 			<button
 				class="btn btn-warning"
-				onclick={() => confirm('Are you sure?') && ondelete?.(charId)}
+				onclick={() => confirm('Are you sure?') && ondelete?.()}
 			>
 				Delete
 			</button>

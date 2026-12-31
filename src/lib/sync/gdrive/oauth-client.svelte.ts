@@ -15,6 +15,7 @@ import {
 import { generateChallenge, generateVerifier } from './utils';
 
 const PKCE_STORAGE_KEY = 'google_auth_pkce_verifier';
+const STATE_STORAGE_KEY = 'google_auth_state';
 
 type OAuthClientState =
 	| 'NOT_AUTHENTICATED'
@@ -42,8 +43,10 @@ export class OAuthClient {
 	public async login() {
 		// Generate a verifier and challenge to secure the flow
 		const verifier = generateVerifier();
+		const state = generateVerifier();
 		const challenge = await generateChallenge(verifier);
 		sessionStorage.setItem(PKCE_STORAGE_KEY, verifier);
+		sessionStorage.setItem(STATE_STORAGE_KEY, state);
 
 		const params = new URLSearchParams({
 			client_id: GOOGLE_OAUTH_CLIENT_ID!,
@@ -54,6 +57,7 @@ export class OAuthClient {
 			code_challenge_method: 'S256',
 			access_type: 'offline',
 			prompt: 'consent',
+			state,
 		});
 
 		window.location.href = `https://accounts.google.com/o/oauth2/v2/auth?${params}`;
@@ -74,8 +78,25 @@ export class OAuthClient {
 	 */
 	public async exchangeCode(
 		code: string,
+		state: string,
 	): Promise<Result<string | undefined, string>> {
 		console.info('Exchanging authorization code');
+
+		const localState = sessionStorage.getItem(STATE_STORAGE_KEY);
+
+		if (!localState) {
+			console.error('No state was set!');
+			return Err(
+				'No state was set, this request was not initiated by pfadfinder.',
+			);
+		}
+
+		if (state !== localState) {
+			console.error('State tokens do not match!');
+			return Err(
+				'State tokens do not match, this request was not initiated by pfadfinder.',
+			);
+		}
 
 		const verifier = sessionStorage.getItem(PKCE_STORAGE_KEY);
 		sessionStorage.removeItem(PKCE_STORAGE_KEY);

@@ -1,31 +1,33 @@
 <script lang="ts">
 	import { nanoid } from 'nanoid';
 
-	import type { PageProps } from './$types';
-
 	import { resolve } from '$app/paths';
 
 	import { SERIALIZE_SYMBOL } from '#lib/serde/interfaces.js';
+	import type { CharacterMetadata } from '#lib/storage/idb/versions/index.ts';
 	import { IDBStorage } from '#lib/storage/index.ts';
+	import { useGDrive } from '#lib/sync/gdrive/index.ts';
 	import { SYSTEMS_MAP } from '#lib/systems/index.js';
 	import { SyncData } from '#lib/systems/sync.ts';
 	import { preventDefault } from '#lib/utils/event-modifiers.js';
 
 	import { useDialog } from '#lib/components/dialog-provider.svelte';
 	import CharacterOptionsDialog from '#lib/components/dialogs/character-options-dialog.svelte';
+	import GdriveSyncAlert from '#lib/components/gdrive-sync-alert.svelte';
 	import { useToast } from '#lib/components/toast-provider.svelte';
 	import SimpleToast from '#lib/components/toasts/simple-toast.svelte';
 
 	import { Character } from '#lib/data/index.js';
 
-	const { data }: PageProps = $props();
-
 	const { openDialog } = useDialog();
 	const { showToast } = useToast();
 
 	const db = IDBStorage.init();
+	const gdriveApi = useGDrive();
 
-	let characters = $state(await db.getCharactersMetadata());
+	let characters: CharacterMetadata[] = $state(
+		await db.getCharactersMetadata(),
+	);
 
 	async function invalidateCharacters() {
 		characters = await db.getCharactersMetadata();
@@ -42,13 +44,39 @@
 		invalidateCharacters();
 	}
 
-	async function deleteChar(id: string) {
-		await db.deleteCharacter(id);
+	async function deleteChar(meta: CharacterMetadata) {
+		if (meta.gdriveSync) {
+			if (gdriveApi.state !== 'AUTHENTICATED') {
+				showToast(SimpleToast, {
+					message: 'Google Drive is not connected, can not delete character.',
+					type: 'error',
+					icon: 'error',
+				});
+
+				return;
+			}
+
+			const deleteResult = await gdriveApi.deleteCharacter(meta.gdriveSync.id);
+
+			if (!deleteResult.ok) {
+				showToast(SimpleToast, {
+					message: 'Could not delete character in Google Drive.',
+					type: 'error',
+					icon: 'error',
+				});
+
+				return;
+			}
+		}
+
+		await db.deleteCharacter(meta.id);
+
 		showToast(SimpleToast, {
 			message: 'Character deleted!',
 			type: 'success',
 			icon: 'success',
 		});
+
 		invalidateCharacters();
 	}
 
@@ -136,12 +164,11 @@
 		});
 	}
 
-	function openCharacterDialog(id: string) {
+	function openCharacterDialog(char: CharacterMetadata) {
 		openDialog(CharacterOptionsDialog, {
-			charId: id,
-			oncopy: duplicateChar,
-			onexport: exportChar,
-			ondelete: deleteChar,
+			oncopy: () => duplicateChar(char.id),
+			onexport: () => exportChar(char.id),
+			ondelete: () => deleteChar(char),
 		});
 	}
 </script>
@@ -165,39 +192,41 @@
 
 <div class="flex w-full justify-center noscript:hidden">
 	<div class="flex w-full max-w-3xl flex-col gap-4">
+		<GdriveSyncAlert onDone={() => invalidateCharacters()} />
+
 		<ul class="list card bg-base-100 shadow-sm card-border">
 			<li class="p-4 pb-2 text-xs tracking-wide opacity-60">Characters</li>
 
-			{#each characters as { id, name, description, system, updated_at } (id)}
+			{#each characters as char (char.id)}
 				<li class="list-row p-2" data-sveltekit-preload-data="false">
 					<a
-						href={resolve('/character/[id]', { id })}
-						aria-label="Open {name}"
+						href={resolve('/character/[id]', { id: char.id })}
+						aria-label="Open {char.name}"
 						role="button"
 						class="btn col-span-2 grid h-max btn-block grid-cols-subgrid items-center btn-ghost p-2 text-left align-middle font-normal"
-						oncontextmenu={preventDefault(() => openCharacterDialog(id))}
+						oncontextmenu={preventDefault(() => openCharacterDialog(char))}
 					>
 						<div class="overflow-hidden list-col-grow">
-							<div class="min-w-0 truncate">{name}</div>
+							<div class="min-w-0 truncate">{char.name}</div>
 							<div
 								class="min-w-0 truncate text-xs font-semibold uppercase opacity-60"
 							>
-								{description}
+								{char.description}
 							</div>
 						</div>
 						<div class="flex flex-col items-end justify-center">
 							<div class="badge badge-soft badge-xs uppercase badge-neutral">
-								{system}
+								{char.system}
 							</div>
 							<div
 								class="text-right text-xs font-semibold uppercase opacity-60"
 							>
-								{updated_at.toLocaleDateString()}
+								{char.updated_at.toLocaleDateString()}
 							</div>
 							<div
 								class="text-right text-xs font-semibold uppercase opacity-60"
 							>
-								{updated_at.toLocaleTimeString()}
+								{char.updated_at.toLocaleTimeString()}
 							</div>
 						</div>
 					</a>

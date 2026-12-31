@@ -32,6 +32,7 @@
 		color?: keyof typeof COLORS;
 		style?: keyof typeof STYLES;
 		size?: keyof typeof SIZES;
+		disabled?: boolean;
 		onclick?: MouseEventHandler<HTMLButtonElement>;
 		oncontextmenu?: MouseEventHandler<HTMLButtonElement>;
 		children?: Snippet;
@@ -42,6 +43,7 @@
 		color = 'default',
 		style = 'default',
 		size = 'default',
+		disabled,
 		onclick,
 		oncontextmenu,
 		children,
@@ -50,6 +52,7 @@
 
 <button
 	class={['btn', COLORS[color], STYLES[style], SIZES[size], className]}
+	{disabled}
 	{onclick}
 	{oncontextmenu}
 >
