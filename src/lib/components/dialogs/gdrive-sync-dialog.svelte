@@ -339,7 +339,7 @@
 
 <div class="modal-box">
 	<div class="modal-backdrop">
-		<div class="flex flex-col gap-4 text-primary-content">
+		<div class="flex flex-col gap-4 text-base-content">
 			<h3 class="text-lg font-bold">Google Drive Sync</h3>
 
 			{#each infoSnippet as [snippet, props]}
