@@ -206,7 +206,7 @@
 						class="btn col-span-2 grid h-max btn-block grid-cols-subgrid items-center btn-ghost p-2 text-left align-middle font-normal"
 						oncontextmenu={preventDefault(() => openCharacterDialog(char))}
 					>
-						<div class="overflow-hidden list-col-grow">
+						<div class="list-col-grow overflow-hidden">
 							<div class="min-w-0 truncate">{char.name}</div>
 							<div
 								class="min-w-0 truncate text-xs font-semibold uppercase opacity-60"
@@ -214,7 +214,9 @@
 								{char.description}
 							</div>
 						</div>
-						<div class="flex flex-col items-end justify-center">
+						<div
+							class="flex min-w-min flex-col items-end justify-center text-nowrap"
+						>
 							<div class="badge badge-soft badge-xs uppercase badge-neutral">
 								{char.system}
 							</div>

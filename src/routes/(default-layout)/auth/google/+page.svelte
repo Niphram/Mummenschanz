@@ -17,6 +17,16 @@
 	const code = $derived(searchParams.get('code'));
 	const state = $derived(searchParams.get('state') ?? '');
 	const error = $derived(searchParams.get('error'));
+
+	async function tryExchangeCode(code: string, state: string) {
+		const result = await gdrive.exchangeCode(code, state);
+
+		if (result.ok) {
+			await goto(resolve('/(default-layout)'), { replace: true });
+		}
+
+		return result.error;
+	}
 </script>
 
 <Container>
@@ -28,18 +38,10 @@
 			<h1>An error occured!</h1>
 			<p>The authorization server did not provide an authorization token.</p>
 		{:else}
-			{#await gdrive.exchangeCode(code, state).then(async (result) => {
-				if (result.ok) {
-					await goto(resolve('/(default-layout)'), { replace: true });
-				}
+			{const resultError = $derived(await tryExchangeCode(code, state))}
 
-				return result.error;
-			})}
-				<h1>Loading...</h1>
-			{:then resultError}
-				<h1>Error while retrieving tokens</h1>
-				<p>{resultError}</p>
-			{/await}
+			<h1>Error while retrieving tokens</h1>
+			<p>{resultError}</p>
 		{/if}
 
 		<a class="btn mx-auto btn-primary" href={resolve('/(default-layout)')}>

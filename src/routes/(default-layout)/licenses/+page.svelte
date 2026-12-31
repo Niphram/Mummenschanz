@@ -111,6 +111,8 @@ SOFTWARE.`,
 			})),
 		].sort((a, b) => a.name.localeCompare(b.name));
 	}
+
+	const licenses = await loadLicenses();
 </script>
 
 {#snippet heading(type: 'h1' | 'h2' | 'h3', id: string, content: string)}
@@ -149,54 +151,41 @@ SOFTWARE.`,
 			</div>
 		</noscript>
 
-		{#await loadLicenses()}
-			<div>Loading Licenses...</div>
-		{:then licenses}
-			<div class="flex flex-col gap-2">
-				{#each licenses as l (l.name)}
-					<div class="collapse-arrow collapse bg-base-200">
-						<input type="checkbox" />
+		<div class="flex flex-col gap-2">
+			{#each licenses as l (l.name)}
+				<div class="collapse-arrow collapse bg-base-200">
+					<input type="checkbox" />
 
-						<div
-							class="collapse-title flex w-full flex-row items-center gap-2 font-semibold"
-						>
-							<span class="font-bold">{l.name}</span>
-							{#if l.version}
-								<span class="text-sm">{l.version}</span>
-							{/if}
-							<span class="z-1 ml-auto flex flex-row gap-2 text-sm">
-								{#each Object.entries(l.links) as [label, href] (label)}
-									{#if href}
-										<a
-											onclick={(e) => e.stopPropagation()}
-											{href}
-											rel="external"
-											target="_blank"
-										>
-											{label}
-										</a>
-									{/if}
-								{/each}
-							</span>
-						</div>
-						<div class="collapse-content text-sm">
-							<p>License: {l.license}</p>
-							{#each l.licenseText.split('\n\n') as line, i (i)}
-								<p>{line}</p>
-							{/each}
-						</div>
-					</div>
-				{/each}
-			</div>
-		{:catch}
-			<div class="mb-8 alert alert-info">
-				<span>
-					Licenses could not be loaded.
-					<a href={asset('oss-licenses.json')}
-						>Click here to open the file manually.</a
+					<div
+						class="collapse-title flex w-full flex-row items-center gap-2 font-semibold"
 					>
-				</span>
-			</div>
-		{/await}
+						<span class="font-bold">{l.name}</span>
+						{#if l.version}
+							<span class="text-sm">{l.version}</span>
+						{/if}
+						<span class="z-1 ml-auto flex flex-row gap-2 text-sm">
+							{#each Object.entries(l.links) as [label, href] (label)}
+								{#if href}
+									<a
+										onclick={(e) => e.stopPropagation()}
+										{href}
+										rel="external"
+										target="_blank"
+									>
+										{label}
+									</a>
+								{/if}
+							{/each}
+						</span>
+					</div>
+					<div class="collapse-content text-sm">
+						<p>License: {l.license}</p>
+						{#each l.licenseText.split('\n\n') as line, i (i)}
+							<p>{line}</p>
+						{/each}
+					</div>
+				</div>
+			{/each}
+		</div>
 	</article>
 </Container>

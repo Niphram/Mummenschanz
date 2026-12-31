@@ -23,7 +23,7 @@
 	}
 </script>
 
-<svelte:body on:click={clickCount}></svelte:body>
+<svelte:body onclick={clickCount}></svelte:body>
 
 {#if shown}
 	<div

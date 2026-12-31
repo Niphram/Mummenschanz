@@ -127,18 +127,19 @@
 				{/snippet}
 
 				{#snippet children({ item: spell, index: spellIdx })}
-					{@const isFavorite = spell.favorite}
-					{@const isPrepared = spell.prepared > 0}
+					{const isFavorite = $derived(spell.favorite)}
+					{const isPrepared = $derived(spell.prepared > 0)}
 
-					{@const hide =
+					{const hide = $derived(
 						(searchString.value &&
 							!spell.name
 								.toLocaleLowerCase()
 								.includes(searchString.value.toLocaleLowerCase())) ||
-						(c.spells.displayFilter === 'favorites_only' && !isFavorite) ||
-						(c.spells.displayFilter === 'prepared_only' && !isPrepared) ||
-						(c.spells.displayFilter === 'prepared_and_favorites' &&
-							!(isFavorite || isPrepared))}
+							(c.spells.displayFilter === 'favorites_only' && !isFavorite) ||
+							(c.spells.displayFilter === 'prepared_only' && !isPrepared) ||
+							(c.spells.displayFilter === 'prepared_and_favorites' &&
+								!(isFavorite || isPrepared)),
+					)}
 
 					<div class={['flex w-full flex-row', hide && 'hidden']}>
 						<div

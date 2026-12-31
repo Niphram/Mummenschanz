@@ -65,8 +65,12 @@
 			</p>
 
 			{#if storage.quota !== undefined && storage.usage !== undefined}
-				{@const [usage, quota] = formatBytes(storage.usage, storage.quota)}
-				{@const percentage = (storage.usage / storage.quota).toFixed(0)}
+				{const [usage, quota] = $derived(
+					formatBytes(storage.usage, storage.quota),
+				)}
+				{const percentage = $derived(
+					(storage.usage / storage.quota).toFixed(0),
+				)}
 
 				<p>
 					You are currently using <span class="font-semibold"
@@ -74,7 +78,7 @@
 					>
 				</p>
 			{:else if storage.usage !== undefined}
-				{@const [usage] = formatBytes(storage.usage)}
+				{const [usage] = $derived(formatBytes(storage.usage))}
 				<p>
 					You are currently using <span class="font-semibold">{usage}</span>
 				</p>
