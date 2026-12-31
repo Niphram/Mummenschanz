@@ -160,17 +160,6 @@ export class GDriveApi {
 			mimeType: 'application/json',
 		};
 
-		const boundary = nanoid(64);
-		const body = new Blob([
-			`--${boundary}\r\n`,
-			'Content-Type: application/json; charset=UTF-8\r\n\r\n',
-			JSON.stringify(metadata),
-			`\r\n--${boundary}\r\n`,
-			'Content-Type: application/json\r\n\r\n',
-			content,
-			`\r\n--${boundary}--`,
-		]);
-
 		let url: string;
 		let method: string;
 
@@ -184,6 +173,17 @@ export class GDriveApi {
 			method = 'POST';
 			metadata.parents = ['appDataFolder'];
 		}
+
+		const boundary = nanoid(64);
+		const body = new Blob([
+			`--${boundary}\r\n`,
+			'Content-Type: application/json; charset=UTF-8\r\n\r\n',
+			JSON.stringify(metadata),
+			`\r\n--${boundary}\r\n`,
+			'Content-Type: application/json\r\n\r\n',
+			content,
+			`\r\n--${boundary}--`,
+		]);
 
 		const response = await this.fetch(url, {
 			method,
