@@ -48,8 +48,18 @@
 
 				{#if settings.gdriveEnabled}
 					<p>
-						This feature is currently in development and only works for google
-						account that are invited.
+						Use Google Drive to synchronize your characters between multiple
+						devices. This feature is currently experimental, but feel free to
+						try it out (make sure to make regular backups of you characters,
+						like always). Switching between different Google accounts will also
+						do weird stuff... so don't do that.
+					</p>
+
+					<p>
+						Synchronization is always a manual process, triggered on the
+						homescreen. It is also not meant to enable collaborative editing,
+						only one device may edit the same character at a time. The feature
+						will ask you to choose one version if conflicts occur.
 					</p>
 
 					<button
