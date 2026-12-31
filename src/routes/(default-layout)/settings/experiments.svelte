@@ -54,7 +54,10 @@
 
 					<button
 						class="btn max-w-max border-[#e5e5e5] bg-white text-black"
-						onclick={() => gdrive.login()}
+						onclick={() =>
+							gdrive
+								.login()
+								.catch((err) => alert(`An Error occured: ${String(err)}`))}
 					>
 						<svg
 							aria-label="Google logo"

@@ -1,7 +1,12 @@
+import { customAlphabet } from 'nanoid';
+
+const randomToken = customAlphabet(
+	'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789',
+	64,
+);
+
 export function generateVerifier() {
-	const buffer = new Uint8Array(64);
-	window.crypto.getRandomValues(buffer);
-	return buffer.toBase64();
+	return randomToken();
 }
 
 export async function generateChallenge(verifier: string) {
@@ -9,8 +14,8 @@ export async function generateChallenge(verifier: string) {
 	const data = encoder.encode(verifier);
 	const digest = await crypto.subtle.digest('SHA-256', data);
 
-	return new Uint8Array(digest).toBase64({
-		alphabet: 'base64url',
-		omitPadding: true,
-	});
+	return btoa(String.fromCharCode(...new Uint8Array(digest)))
+		.replace(/=/g, '')
+		.replace(/\+/g, '-')
+		.replace(/\//g, '_');
 }

@@ -62,7 +62,12 @@
 								{#snippet actionChildren()}
 									<button
 										class="btn btn-primary btn-sm"
-										onclick={() => gdrive.login()}
+										onclick={() =>
+											gdrive
+												.login()
+												.catch((err) =>
+													alert(`An Error occured: ${String(err)}`),
+												)}
 									>
 										Login
 									</button>
