@@ -12,7 +12,7 @@ import {
 export class Trait extends ClassSerializer {
 	id = string(nanoid());
 
-	open = boolean(false, true);
+	open = boolean(false, { nonDirty: true });
 
 	name = string('Unnamed Trait', { minLength: 1, maxLength: 100 });
 

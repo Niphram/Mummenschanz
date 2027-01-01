@@ -82,7 +82,7 @@ export class SpellSave extends ClassSerializer {
 export class SpellCommonProps extends ClassSerializer {
 	id = nanoid();
 
-	open = boolean(false, true);
+	open = boolean(false, { nonDirty: true });
 
 	name = string('Unnamed Spell', { minLength: 1, maxLength: 100 });
 
@@ -253,7 +253,7 @@ export class SpellLevelList extends ClassSerializer {
 }
 
 export class Spells extends ClassSerializer {
-	displayFilter = enumeration(SPELL_DISPLAY_TYPE, 'all');
+	displayFilter = enumeration(SPELL_DISPLAY_TYPE, 'all', { nonDirty: true });
 
 	dcAbility = enumeration(ABILITY_KEYS, undefined, { optional: true });
 

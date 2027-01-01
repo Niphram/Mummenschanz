@@ -44,7 +44,7 @@ export class Item extends ClassSerializer {
 
 	isContainer = boolean(false);
 
-	containerOpen = boolean(false, true);
+	containerOpen = boolean(false, { nonDirty: true });
 
 	children = array(() => new Item(), []);
 

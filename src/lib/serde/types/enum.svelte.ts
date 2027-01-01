@@ -53,10 +53,12 @@ export class EnumWrapper<
 
 type EnumerationOptions<IsOptional extends boolean> = Readonly<{
 	optional: IsOptional;
+	nonDirty: boolean;
 }>;
 
 const DEFAULT_OPTIONS: EnumerationOptions<boolean> = {
 	optional: false,
+	nonDirty: false,
 };
 
 export function enumeration<

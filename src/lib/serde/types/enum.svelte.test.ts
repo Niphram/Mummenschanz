@@ -22,6 +22,7 @@ describe('EnumWrapper', () => {
 
 			expect(instance.options).toStrictEqual({
 				optional: false,
+				nonDirty: false,
 			});
 		});
 	});
