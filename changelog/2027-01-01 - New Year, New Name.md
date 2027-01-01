@@ -1,8 +1,8 @@
 # New Year, new Name!
 
-I'm finally getting around to it: Pfadfinder is not called "Mummenschanz" and is moving to my own domain.
+I'm finally getting around to it: Pfadfinder is now called "Mummenschanz" and is moving to my own domain.
 
-Find it over [here](https://mummenschanz.niphram.dev/).
+If you can read this, you are already on the new site!
 
 ## Why move it to another domain?
 
