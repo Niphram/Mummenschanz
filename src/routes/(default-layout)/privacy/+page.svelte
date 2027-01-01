@@ -55,7 +55,8 @@
 				When a GitHub Pages site is visited, the visitor's IP address is logged
 				and stored for security purposes, regardless of whether the visitor has
 				signed into GitHub or not. For more information about GitHub's security
-				practices, see <a
+				practices, see
+				<a
 					class="link"
 					href="https://docs.github.com/en/site-policy/privacy-policies/github-privacy-statement"
 				>
@@ -107,10 +108,8 @@
 		</p>
 
 		<p>
-			External links will be marked <a
-				class="external-link"
-				href="#external-links">like this</a
-			>
+			External links will be marked
+			<a class="external-link" href="#external-links">like this</a>
 		</p>
 
 		<p>The external sites are:</p>

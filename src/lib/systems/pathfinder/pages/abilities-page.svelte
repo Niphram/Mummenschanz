@@ -37,7 +37,8 @@
 			showToast(MultilineMacroToast, {
 				title: 'Armor Class',
 				content: c.ac.notes,
-			})}
+			})
+		}
 		class={[
 			c.ac.affectedByCondition && 'underline decoration-wavy btn-warning',
 		]}

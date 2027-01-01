@@ -73,9 +73,8 @@
 				)}
 
 				<p>
-					You are currently using <span class="font-semibold"
-						>{usage} of {quota} (~{percentage}%)</span
-					>
+					You are currently using
+					<span class="font-semibold">{usage} of {quota} (~{percentage}%)</span>
 				</p>
 			{:else if storage.usage !== undefined}
 				{const [usage] = $derived(formatBytes(storage.usage))}

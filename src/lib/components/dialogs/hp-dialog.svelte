@@ -66,8 +66,10 @@
 				<div class="flex flex-1 basis-0 flex-col">
 					<button
 						onclick={preventDefault(() => c.hp.heal(modifyAmount))}
-						class="btn grow bg-green-500 px-2 text-lg lg:text-xl">Heal</button
+						class="btn grow bg-green-500 px-2 text-lg lg:text-xl"
 					>
+						Heal
+					</button>
 				</div>
 				<input
 					type="number"
@@ -79,13 +81,16 @@
 				<div class="flex flex-1 basis-0 flex-col gap-2">
 					<button
 						onclick={preventDefault(() => c.hp.dealLethal(modifyAmount))}
-						class="btn grow bg-red-500 px-2 text-lg lg:text-xl">Lethal</button
+						class="btn grow bg-red-500 px-2 text-lg lg:text-xl"
 					>
+						Lethal
+					</button>
 					<button
 						onclick={preventDefault(() => c.hp.dealNonlethal(modifyAmount))}
 						class="btn grow bg-orange-500 px-2 text-lg lg:text-xl"
-						>Nonlethal</button
 					>
+						Nonlethal
+					</button>
 				</div>
 			</div>
 
@@ -99,9 +104,9 @@
 			{:else if currentAndTempHp === 0}
 				<Alert level="warning">Character's hitpoints are equal to zero</Alert>
 			{:else if c.hp.nonlethalDamage > currentAndTempHp}
-				<Alert level="warning"
-					>Nonlethal damage exceeds character's hitpoints</Alert
-				>
+				<Alert level="warning">
+					Nonlethal damage exceeds character's hitpoints
+				</Alert>
 			{/if}
 
 			{#if c.hp.nonlethalDamage >= c.hp.max}
@@ -134,9 +139,8 @@
 
 			{#if conHp !== 0}
 				<Alert level="info">
-					Constitution Mod: {Math.abs(conHp)} HP will be {conHp < 0
-						? 'subtracted'
-						: 'added'}
+					Constitution Mod: {Math.abs(conHp)} HP will be
+					{conHp < 0 ? 'subtracted' : 'added'}
 				</Alert>
 			{/if}
 

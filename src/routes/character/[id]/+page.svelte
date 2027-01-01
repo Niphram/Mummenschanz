@@ -18,12 +18,10 @@
 		state.dirty = true;
 
 		// Some changes should not mark the synced version as dirty
-		if (
-			!(
-				(target instanceof BoolWrapper || target instanceof EnumWrapper) &&
-				target.options.nonDirty
-			)
-		) {
+		if (!(
+			(target instanceof BoolWrapper || target instanceof EnumWrapper) &&
+			target.options.nonDirty
+		)) {
 			char.updatedAt.value = new Date();
 			char.sync.gdriveDirty.value = true;
 		}

@@ -154,8 +154,10 @@
 								class={[
 									'overflow-hidden py-2 text-sm font-semibold text-ellipsis md:py-4',
 									!open && 'whitespace-nowrap',
-								]}>{item.name}</span
+								]}
 							>
+								{item.name}
+							</span>
 
 							{#if item.perDay !== undefined}
 								<button

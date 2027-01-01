@@ -25,7 +25,7 @@
 		<div class="text-lg">
 			{currentHp}/{c.hp.max}
 			{#if c.hp.temp > 0}
-				<span class="text-blue-500"> ({c.hp.temp})</span>
+				<span class="text-blue-500">({c.hp.temp})</span>
 			{/if}
 		</div>
 	</div>

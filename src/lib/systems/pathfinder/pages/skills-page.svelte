@@ -53,7 +53,8 @@
 						]
 							.filter(Boolean)
 							.join('\n\n'),
-					)}
+					)
+				}
 				oncontextmenu={preventDefault(() =>
 					openDialog(SkillDialog, { key, index }),
 				)}
@@ -92,9 +93,9 @@
 							penalty && 'bg-warning',
 						]}
 					>
-						<span class="w-16 align-middle"
-							>{withSign(c.skills[key].skills[index].mod)}</span
-						>
+						<span class="w-16 align-middle">
+							{withSign(c.skills[key].skills[index].mod)}
+						</span>
 					</div>
 				</div>
 			</button>
@@ -105,6 +106,8 @@
 
 	<button
 		onclick={() => openDialog(SkillVariantsDialog, {})}
-		class="btn w-min self-center btn-primary">Skill Variants</button
+		class="btn w-min self-center btn-primary"
 	>
+		Skill Variants
+	</button>
 </div>

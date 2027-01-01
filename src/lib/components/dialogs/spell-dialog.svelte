@@ -211,8 +211,9 @@
 					<Number
 						label="Multiplier"
 						name="critMult"
-						value={c.spells[spellLevel].spells[spellIdx].attack.$
-							.critMultiplier}
+						value={
+							c.spells[spellLevel].spells[spellIdx].attack.$.critMultiplier
+						}
 					/>
 				</div>
 			{/if}
@@ -222,12 +223,17 @@
 					Damage
 					<button
 						class="btn btn-secondary btn-xs"
-						onclick={preventDefault(addDamageToSpell)}>Add</button
+						onclick={preventDefault(addDamageToSpell)}
 					>
+						Add
+					</button>
 				</div>
 			</div>
 
-			{#each c.spells[spellLevel].spells[spellIdx].damage as damage, damageIdx (damageIdx)}
+			{#each
+				c.spells[spellLevel].spells[spellIdx]
+					.damage as damage, damageIdx (damageIdx)
+			}
 				<div class="flex flex-row gap-2">
 					<input
 						name="spellDamage"
@@ -245,8 +251,10 @@
 						class="btn btn-warning"
 						onclick={preventDefault(() => {
 							removeDamageFromSpell(damageIdx);
-						})}>Delete</button
+						})}
 					>
+						Delete
+					</button>
 				</div>
 			{/each}
 

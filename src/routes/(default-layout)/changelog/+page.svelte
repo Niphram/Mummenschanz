@@ -21,8 +21,10 @@
 					<a
 						href={resolve('/(default-layout)/changelog/[version]', {
 							version: title,
-						})}>{title}</a
+						})}
 					>
+						{title}
+					</a>
 				</li>
 			{/each}
 		</ul>

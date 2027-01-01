@@ -46,5 +46,6 @@
 			'textarea-bordered textarea w-full resize-none',
 			!result.ok && 'input-error',
 		]}
-		bind:value={tempString.value}></textarea>
+		bind:value={tempString.value}
+	></textarea>
 </InputWrapper>

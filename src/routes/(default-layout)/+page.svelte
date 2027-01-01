@@ -236,9 +236,9 @@
 			{/each}
 		</ul>
 
-		<button onclick={() => createChar()} class="btn btn-primary"
-			>New Character</button
-		>
+		<button onclick={() => createChar()} class="btn btn-primary">
+			New Character
+		</button>
 
 		<div class="flex flex-row gap-2">
 			<label class="form-control w-full">

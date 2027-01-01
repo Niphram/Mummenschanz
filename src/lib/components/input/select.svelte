@@ -1,6 +1,9 @@
 <script
 	lang="ts"
-	generics="Values extends readonly (string|number)[], IsOptional extends boolean"
+	generics="
+		Values extends readonly (string | number)[],
+		IsOptional extends boolean
+	"
 >
 	import type { ClassValue } from 'svelte/elements';
 
@@ -57,10 +60,9 @@
 		bind:value={tempEnum.value}
 	>
 		{#if value.options.optional}
-			<option value={undefined}
-				>{translate?.(undefined as Option<Values[number], IsOptional>) ??
-					'-'}</option
-			>
+			<option value={undefined}>
+				{translate?.(undefined as Option<Values[number], IsOptional>) ?? '-'}
+			</option>
 		{/if}
 		{#each value.values as option (option)}
 			<option value={option}>{translate?.(option) ?? `${option}`}</option>

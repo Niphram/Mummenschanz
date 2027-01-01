@@ -100,7 +100,9 @@
 			class={[
 				'btn mt-4 w-max self-center uppercase btn-error',
 				!deleteConfirm && 'btn-outline',
-			]}>{deleteConfirm ? 'Are you sure?' : 'Delete'}</button
+			]}
 		>
+			{deleteConfirm ? 'Are you sure?' : 'Delete'}
+		</button>
 	</div>
 </DialogBase>

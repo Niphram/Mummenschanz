@@ -13,9 +13,7 @@
 		<div class="flex flex-col gap-4">
 			<h3 class="text-lg font-bold text-base-content">Character options</h3>
 
-			<button class="btn btn-secondary" onclick={() => oncopy?.()}>
-				Copy
-			</button>
+			<button class="btn btn-secondary" onclick={() => oncopy?.()}>Copy</button>
 			<button class="btn btn-secondary" onclick={() => onexport?.()}>
 				Export
 			</button>

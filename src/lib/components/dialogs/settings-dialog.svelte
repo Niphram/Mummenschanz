@@ -90,8 +90,9 @@
 				<button
 					class="btn w-full btn-secondary"
 					onclick={preventDefault(() => openDialog(MacroDebugDialog, {}))}
-					>Macro debugger</button
 				>
+					Macro debugger
+				</button>
 			{/if}
 		</div>
 	{/if}
@@ -102,7 +103,9 @@
 		<a
 			href={resolve('')}
 			onclick={() => closeAll()}
-			class="btn w-full btn-secondary">Exit to menu</a
+			class="btn w-full btn-secondary"
 		>
+			Exit to menu
+		</a>
 	</div>
 </DialogBase>

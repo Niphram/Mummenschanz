@@ -317,7 +317,10 @@
 </script>
 
 {#snippet progress(status: Progress)}
-	<progress class="progress w-full" value={status?.current} max={status?.total}
+	<progress
+		class="progress w-full"
+		value={status?.current}
+		max={status?.total}
 	></progress>
 {/snippet}
 

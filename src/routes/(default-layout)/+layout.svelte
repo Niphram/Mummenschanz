@@ -53,7 +53,11 @@
 						</p>
 					{/if}
 
-					{#if gdrive.configured && gdrive.enabled && gdrive.state !== 'AUTHENTICATED'}
+					{#if
+						gdrive.configured &&
+						gdrive.enabled &&
+						gdrive.state !== 'AUTHENTICATED'
+					}
 						<div class="mx-auto mb-4 max-w-3xl">
 							<Alert level="warning">
 								Google Drive feature is enabled but is currently not
@@ -67,7 +71,8 @@
 												.login()
 												.catch((err) =>
 													alert(`An Error occured: ${String(err)}`),
-												)}
+												)
+										}
 									>
 										Login
 									</button>

@@ -69,7 +69,8 @@
 				'relative z-20 resize-none bg-transparent text-transparent caret-base-content',
 			commonClasses,
 			className,
-		]}></textarea>
+		]}
+	></textarea>
 
 	{#if c.settings.enableMacroHighlighting}
 		<div
@@ -85,9 +86,9 @@
 			{:else}
 				{#each textStyle.spans as { start, length, props }, i (i)}
 					{const { color, decoration } = $derived(props)}
-					<span style:color style:text-decoration={decoration}
-						>{value.substring(start, start + length)}</span
-					>
+					<span style:color style:text-decoration={decoration}>
+						{value.substring(start, start + length)}
+					</span>
 				{/each}
 			{/if}
 		</div>

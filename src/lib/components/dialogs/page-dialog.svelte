@@ -41,8 +41,10 @@
 							left: page?.offsetLeft,
 							top: 0,
 						});
-					}}>{$t(`texts.pages.${key}`)}</button
+					}}
 				>
+					{$t(`texts.pages.${key}`)}
+				</button>
 			{/if}
 		{/each}
 
@@ -52,14 +54,17 @@
 			<button
 				class="btn w-full btn-accent"
 				onclick={preventDefault(() => replaceDialog(ConditionsDialog, {}))}
-				>Conditions</button
 			>
+				Conditions
+			</button>
 		{/if}
 
 		<button
 			class="btn w-full btn-accent"
-			onclick={preventDefault(() => openDialog(RestDialog, {}))}>Rest</button
+			onclick={preventDefault(() => openDialog(RestDialog, {}))}
 		>
+			Rest
+		</button>
 
 		<div class="divider">Options</div>
 

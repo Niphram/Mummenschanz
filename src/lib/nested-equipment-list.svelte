@@ -98,7 +98,8 @@
 						>
 							{props.item.remaining}{#if props.item.chargeType === 'perDay'}
 								/{props.item.perDay}
-							{/if} charges
+							{/if}
+							charges
 						</button>
 					{/if}
 				{:else}
@@ -106,7 +107,8 @@
 						icon="arrow"
 						bind:open={items[props.index].containerOpen}
 						oncontextmenu={() =>
-							openDialog(ItemDialog, { list: items, index: props.index })}
+							openDialog(ItemDialog, { list: items, index: props.index })
+						}
 					>
 						{#snippet title()}
 							<span

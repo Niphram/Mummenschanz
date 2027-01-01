@@ -33,15 +33,19 @@
 						onclick={preventDefault(() => {
 							removeSkill(key, idx);
 						})}
-						class="btn join-item btn-warning">Delete</button
+						class="btn join-item btn-warning"
 					>
+						Delete
+					</button>
 				</div>
 			{/each}
 			<div class="flex flex-row justify-center">
 				<button
 					class="btn btn-circle btn-primary btn-sm"
-					onclick={preventDefault(() => addSkill(key))}>+</button
+					onclick={preventDefault(() => addSkill(key))}
 				>
+					+
+				</button>
 			</div>
 		{/each}
 	</div>

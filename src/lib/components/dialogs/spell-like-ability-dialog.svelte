@@ -193,8 +193,9 @@
 					<Number
 						label="Multiplier"
 						name="critMult"
-						value={c.spells.spellLikeAbilities[slaIndex].attack.$
-							.critMultiplier}
+						value={
+							c.spells.spellLikeAbilities[slaIndex].attack.$.critMultiplier
+						}
 					/>
 				</div>
 			{/if}
@@ -203,11 +204,16 @@
 				Damage
 				<button
 					class="btn btn-secondary btn-xs"
-					onclick={preventDefault(addDamageToSLA)}>Add</button
+					onclick={preventDefault(addDamageToSLA)}
 				>
+					Add
+				</button>
 			</Divider>
 
-			{#each c.spells.spellLikeAbilities[slaIndex].damage as damage, damageIdx (damageIdx)}
+			{#each
+				c.spells.spellLikeAbilities[slaIndex]
+					.damage as damage, damageIdx (damageIdx)
+			}
 				<div class="flex flex-row items-center gap-2">
 					<Input name="spellDamage" placeholder="1d6" value={damage.$.damage} />
 					<Input name="damageTyoe" placeholder="Fire" value={damage.$.type} />
@@ -215,8 +221,10 @@
 						class="btn btn-warning"
 						onclick={preventDefault(() => {
 							removeDamageFromSLA(damageIdx);
-						})}>Delete</button
+						})}
 					>
+						Delete
+					</button>
 				</div>
 			{/each}
 

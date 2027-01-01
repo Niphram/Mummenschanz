@@ -144,9 +144,9 @@ SOFTWARE.`,
 				<span>
 					JavaScript is disabled in this browser, so the full list could not be
 					loaded.
-					<a href={asset('oss-licenses.json')}
-						>Click here to view the full file.</a
-					>
+					<a href={asset('oss-licenses.json')}>
+						Click here to view the full file.
+					</a>
 				</span>
 			</div>
 		</noscript>

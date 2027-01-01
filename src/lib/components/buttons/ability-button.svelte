@@ -55,7 +55,8 @@
 			{withSign(c[key].checkMod)}
 		</div>
 		<div class={['py-1 text-xs decoration-wavy', c[key].notes && 'underline']}>
-			{c[key].totalNoTemp}{#if temp !== 0}<span
+			{c[key].totalNoTemp}{#if temp !== 0}
+				<span
 					class={[temp < 0 && 'text-red-700', temp > 0 && 'text-green-700']}
 				>
 					{withSign(temp)}

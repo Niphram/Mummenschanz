@@ -96,9 +96,9 @@
 		{#if c.spells[level].perDay > 0}
 			<Divider>
 				{$t(`spell.level.${level}`)}
-				<Button size="xs" color="secondary" onclick={() => addSpell(level)}
-					>Add</Button
-				>
+				<Button size="xs" color="secondary" onclick={() => addSpell(level)}>
+					Add
+				</Button>
 			</Divider>
 
 			<div class="mb-2 flex flex-row justify-center gap-2">
@@ -153,7 +153,8 @@
 						<Collapse
 							icon="arrow"
 							oncontextmenu={() =>
-								openDialog(SpellDialog, { spellIdx, spellLevel: level })}
+								openDialog(SpellDialog, { spellIdx, spellLevel: level })
+							}
 							bind:open={spell.open}
 						>
 							{#snippet title()}
@@ -163,8 +164,9 @@
 									{/if}
 									<span
 										class="grow overflow-hidden text-sm font-semibold text-ellipsis whitespace-nowrap"
-										>{spell.name}</span
 									>
+										{spell.name}
+									</span>
 									{#if preparationMode}
 										<div class="flex flex-row gap-1">
 											<button

@@ -73,9 +73,9 @@
 			<div bind:this={renderEl} class="overflow-hidden whitespace-pre">
 				{#each textStyle.spans as { start, length, props }, i (i)}
 					{const { color, decoration } = $derived(props)}
-					<span style:color style:text-decoration={decoration}
-						>{value.substring(start, start + length)}</span
-					>
+					<span style:color style:text-decoration={decoration}>
+						{value.substring(start, start + length)}
+					</span>
 				{/each}
 			</div>
 		</div>
