@@ -10,7 +10,7 @@ describe('observeMutations', () => {
 
 		proxy.foo = 5;
 
-		expect(cb).toHaveBeenCalledExactlyOnceWith(obj);
+		expect(cb).toHaveBeenCalledExactlyOnceWith(obj, obj, 'foo', 1, 5);
 	});
 
 	test('should invoke callback on deeply nested [[Set]]', () => {
@@ -20,6 +20,6 @@ describe('observeMutations', () => {
 
 		proxy.foo.bar = 5;
 
-		expect(cb).toHaveBeenCalledExactlyOnceWith(obj);
+		expect(cb).toHaveBeenCalledExactlyOnceWith(obj, obj.foo, 'bar', 1, 5);
 	});
 });
