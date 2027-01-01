@@ -25,7 +25,7 @@ export type FeatType = (typeof FEAT_TYPES)[number];
 export class Feat extends ClassSerializer {
 	id = string(nanoid());
 
-	open = boolean(false);
+	open = boolean(false, true);
 
 	name = string('Unnamed Feat', { minLength: 1, maxLength: 100 });
 

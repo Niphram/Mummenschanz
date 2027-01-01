@@ -10,7 +10,13 @@ import { makeCachedProxyFactory } from './cached-proxy';
  */
 export function observeMutations<T extends object>(
 	obj: T,
-	cb: (obj: T) => void,
+	cb: (
+		obj: T,
+		target: unknown,
+		key: unknown,
+		oldValue: unknown,
+		newValue: unknown,
+	) => void,
 ) {
 	const proxyFactory = makeCachedProxyFactory();
 
@@ -34,7 +40,7 @@ export function observeMutations<T extends object>(
 					res = Reflect.set(target, key, newValue);
 
 					// Callback, if set was a success
-					if (res) cb(obj);
+					if (res) cb(obj, target, key, oldValue, newValue);
 				}
 
 				return res;

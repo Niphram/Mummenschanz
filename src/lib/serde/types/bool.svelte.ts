@@ -5,9 +5,12 @@ import {
 } from '../interfaces';
 
 export class BoolWrapper implements Serializable {
+	readonly nonDirty: boolean;
+
 	value: boolean;
 
-	constructor(value: boolean) {
+	constructor(value: boolean, nonDirty: boolean) {
+		this.nonDirty = nonDirty;
 		this.value = $state(value);
 	}
 
@@ -22,13 +25,13 @@ export class BoolWrapper implements Serializable {
 	}
 }
 
-export function boolean(value: boolean) {
-	return new BoolWrapper(value);
+export function boolean(value: boolean, nonDirty = false) {
+	return new BoolWrapper(value, nonDirty);
 }
 
 export class MappedBoolWrapper<T> extends BoolWrapper {
 	constructor(value: boolean, map: (value: boolean) => T) {
-		super(value);
+		super(value, false);
 
 		this.mapped = $derived(map(this.value));
 	}

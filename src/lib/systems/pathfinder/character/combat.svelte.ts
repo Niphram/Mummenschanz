@@ -193,7 +193,7 @@ export class Damage extends ClassSerializer {
 export class Attack extends ClassSerializer {
 	id = nanoid();
 
-	open = boolean(false);
+	open = boolean(false, true);
 
 	name = string('Unnamed Attack', { minLength: 1, maxLength: 100 });
 

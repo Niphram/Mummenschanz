@@ -82,7 +82,7 @@ export class SpellSave extends ClassSerializer {
 export class SpellCommonProps extends ClassSerializer {
 	id = nanoid();
 
-	open = boolean(false);
+	open = boolean(false, true);
 
 	name = string('Unnamed Spell', { minLength: 1, maxLength: 100 });
 

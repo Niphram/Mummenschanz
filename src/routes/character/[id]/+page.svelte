@@ -4,7 +4,7 @@
 	import type { PageProps } from './$types';
 
 	import { t } from '#lib/i18n/index.js';
-	import { charProxy } from '#lib/serde/index.js';
+	import { BoolWrapper, charProxy } from '#lib/serde/index.js';
 	import type { BaseCharacter } from '#lib/systems/character.js';
 	import Sheet from '#lib/systems/pathfinder/sheet.svelte';
 	import { observeMutations } from '#lib/utils/mutation-observer.js';
@@ -14,11 +14,18 @@
 
 	const { data }: PageProps = $props();
 
-	const mutationCallback = (char: BaseCharacter) => {
+	const mutationCallback = (
+		char: BaseCharacter,
+		target: unknown,
+		key: unknown,
+	) => {
 		state.dirty = true;
 
-		char.updatedAt.value = new Date();
-		char.sync.gdriveDirty.value = true;
+		// Some changes should not mark the synced version as dirty
+		if (target instanceof BoolWrapper && !target.nonDirty) {
+			char.updatedAt.value = new Date();
+			char.sync.gdriveDirty.value = true;
+		}
 
 		throttledSave(char);
 	};
