@@ -130,7 +130,7 @@ SOFTWARE.`,
 {/snippet}
 
 <svelte:head>
-	<title>Open-source licenses - Pfadfinder</title>
+	<title>Open-source licenses - Mummenschanz</title>
 </svelte:head>
 
 <Container>

@@ -9,7 +9,7 @@
 </script>
 
 <svelte:head>
-	<title>{data.title} - Pfadfinder</title>
+	<title>{data.title} - Mummenschanz</title>
 </svelte:head>
 
 <Container>

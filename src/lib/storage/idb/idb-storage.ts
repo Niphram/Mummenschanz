@@ -10,7 +10,7 @@ import { lazy } from '#lib/utils/lazy.js';
 import { VERSIONS, type Schema } from './versions';
 
 export const initIDB = lazy(() => {
-	const db = new Dexie('pfadfinder') as Dexie & Schema;
+	const db = new Dexie('mummenschanz') as Dexie & Schema;
 
 	VERSIONS.forEach((v, i) => v(db.version(i + 1)));
 

@@ -16,3 +16,4 @@ Not final list, things will definetly change.
   - [ ] Auto backups using FileSystem API (Maybe, looks like persistent permissions are not a thing anymore?)
 - [x] Write a (kinda) useful serviceworker to enable offline mode
 - [ ] Multiple RPG systems (When that happens, move the entire retro to `mummenschanz`)
+  - [x] Moved to `mummenschanz`

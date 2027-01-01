@@ -17,7 +17,7 @@
 {/snippet}
 
 <svelte:head>
-	<title>Privacy-Policy - Pfadfinder</title>
+	<title>Privacy-Policy - Mummenschanz</title>
 </svelte:head>
 
 <Container>

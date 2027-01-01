@@ -38,15 +38,15 @@ export const GET: RequestHandler = () => {
 	];
 
 	return Response.json({
-		name: `Pfadfinder${appNameSuffix}`,
-		short_name: `Pfadfinder${appNameSuffix}`,
+		name: `Mummenschanz${appNameSuffix}`,
+		short_name: `Mummenschanz${appNameSuffix}`,
 		description: 'Charactersheet for Pathfinder 1st Edition',
 		theme_color: '#DBCA9A',
 		background_color: '#ECE3CA',
 		display: 'standalone',
 		scope: './',
 		start_url: './',
-		id: `pfadfinder${appIdSuffix}`,
+		id: `mummenschanz${appIdSuffix}`,
 		icons,
 	});
 };

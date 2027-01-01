@@ -17,7 +17,7 @@
 					{
 						type: 'info',
 						icon: 'info',
-						message: `Pfadfinder was updated!`,
+						message: `Mummenschanz was updated!`,
 					},
 					10000,
 				);

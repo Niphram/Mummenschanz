@@ -174,7 +174,7 @@
 </script>
 
 <svelte:head>
-	<title>Character List - Pfadfinder</title>
+	<title>Character List - Mummenschanz</title>
 </svelte:head>
 
 <!-- show info if JS is disabled -->

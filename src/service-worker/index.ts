@@ -4,7 +4,7 @@ import { resolve } from '$app/paths';
 import { self } from '$app/service-worker';
 
 // Every new version gets a new cache
-const APP_PREFIX = 'pfadfinder';
+const APP_PREFIX = 'mummenschanz';
 const CACHE = `${APP_PREFIX}-cache-${version}`;
 const PROTECTED_CACHES: Set<string> = new Set();
 

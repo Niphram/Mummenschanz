@@ -87,14 +87,14 @@ export class OAuthClient {
 		if (!localState) {
 			console.error('No state was set!');
 			return Err(
-				'No state was set, this request was not initiated by pfadfinder.',
+				'No state was set, this request was not initiated by mummenschanz.',
 			);
 		}
 
 		if (state !== localState) {
 			console.error('State tokens do not match!');
 			return Err(
-				'State tokens do not match, this request was not initiated by pfadfinder.',
+				'State tokens do not match, this request was not initiated by mummenschanz.',
 			);
 		}
 
@@ -104,7 +104,7 @@ export class OAuthClient {
 		if (!verifier) {
 			console.error('No verifier was set!');
 			return Err(
-				'No verifier was set, this request was not initiated by pfadfinder.',
+				'No verifier was set, this request was not initiated by mummenschanz.',
 			);
 		}
 

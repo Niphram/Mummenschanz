@@ -7,7 +7,7 @@
 </script>
 
 <svelte:head>
-	<title>Changelogs - Pfadfinder</title>
+	<title>Changelogs - Mummenschanz</title>
 </svelte:head>
 
 <Container>

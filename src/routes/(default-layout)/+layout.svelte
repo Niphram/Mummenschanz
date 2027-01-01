@@ -21,7 +21,7 @@
 			class="sticky top-0 z-40 flex w-full flex-col bg-base-200 drop-shadow-xl"
 		>
 			<div class="flex flex-row items-center gap-2 p-2">
-				<p class="text-lg font-bold">Pfadfinder</p>
+				<p class="text-lg font-bold">Mummenschanz</p>
 			</div>
 		</div>
 
@@ -97,7 +97,7 @@
 			<a href={resolve('privacy')} class="link">Privacy Policy</a>
 			<a href={resolve('licenses')} class="link">Licenses</a>
 
-			<a href="https://github.com/Niphram/pfadfinder" class="link">Github</a>
+			<a href="https://github.com/Niphram/mummenschanz" class="link">Github</a>
 		</nav>
 	</footer>
 </div>

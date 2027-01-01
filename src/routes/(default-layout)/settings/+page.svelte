@@ -7,7 +7,7 @@
 </script>
 
 <svelte:head>
-	<title>Settings - Pfadfinder</title>
+	<title>Settings - Mummenschanz</title>
 </svelte:head>
 
 <Container class="flex flex-col gap-4">

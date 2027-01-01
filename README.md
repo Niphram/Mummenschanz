@@ -1,6 +1,8 @@
-# Pfadfinder
+# Mummenschanz
 
-[![Test and Deploy](https://github.com/Niphram/pfadfinder/actions/workflows/deploy.yml/badge.svg)](https://github.com/Niphram/pfadfinder/actions/workflows/deploy.yml)
+[![Test and Deploy](https://github.com/Niphram/mummenschanz/actions/workflows/deploy.yml/badge.svg)](https://github.com/Niphram/mummenschanz/actions/workflows/deploy.yml)
+
+This is the a fork of https://github.com/Niphram/pfadfinder and all new development will happen here
 
 Charactersheet for Pathfinder 1st edition.
 
